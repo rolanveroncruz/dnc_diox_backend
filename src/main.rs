@@ -3,12 +3,15 @@ use dioxus::prelude::*;
 #[allow(unused_imports)]
 #[allow(unused_variables)]
 mod backend;
+mod components;
+
 use backend::db;
 
 use std::sync::Arc;
 use dioxus::prelude::*;
 
 static CSS:Asset = asset!("/assets/main.css");
+use components::app::App;
 
 #[cfg(feature = "server")]
 use sqlx::PgPool;
@@ -48,13 +51,4 @@ fn main() {
     }
 }
 
-#[component]
-fn App() -> Element {
-    let title = "hello world".to_string();
-    rsx! {
-        div {
-            h1 { "{title}" }
-        }
-
-    }
-}
+use components::login::Login;

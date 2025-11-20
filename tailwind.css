@@ -1,1 +1,10 @@
 @import "tailwindcss";
+@import "tailwindcss/preflight";
+@tailwind utilities;
+
+
+@layer dnc {
+    .dnc-bg {
+        @apply bg-gradient-to-b from-blue-100 to-indigo-100 bg-no-repeat bg-cover min-h-screen;
+    }
+}

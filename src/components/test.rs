@@ -1,17 +1,29 @@
 use dioxus::prelude::*;
-use crate::CSS;
+use crate::components::text_field::Textfield;
 #[component]
 pub fn Test()-> Element{
+    let mut name = use_signal(|| String::from(""));
     rsx!{
-        Stylesheet{href:CSS}
-
-        h2{class:"text-4xl font-bold underline text-red-500 p-8! m-4!", "Welcome!"}
-        h1{class:"text-5xl font-bold underline text-blue-500 p-8! m-8!",
-            "Hello World"
+        div {
+            class: ["p-8",
+                "max-w-sm",
+                "mx-auto",
+            ].join(" "),
+            Textfield {
+                id:"user_name_input".to_string(),
+                label:"Name".to_string(),
+                value:name.to_string(),
+                on_input: move |evt:FormEvent|{ 
+                    name.set(evt.value().clone());
+                },
+            }
+            p {
+                class: ["mt-4",
+                    "text-sm",
+                    "text-gray-600"
+                ].join(" "),
+                "Current Value: {name}"
+            }
         }
-
-
     }
-
-
 }

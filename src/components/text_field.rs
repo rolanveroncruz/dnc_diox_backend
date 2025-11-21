@@ -9,14 +9,21 @@ pub struct FloatingLabelInputProps {
     /// The input's current value (controlled component pattern).
     value: String,
     /// A callback fired when the input value changes.
+    #[props(optional)]
     on_input: EventHandler<FormEvent>,
     /// The input's type (e.g., "text", "email", "password").
     #[props(default = "text".to_string())]
     r#type: String,
+    /// Callback fired when the input loses focus.
+    #[props(default)]
+    on_blur: EventHandler<FocusEvent>,
+    #[props(default)]
+    on_focus: EventHandler<FocusEvent>,
 }
 
 #[component]
 pub fn Textfield(props: FloatingLabelInputProps) -> Element {
+    let mut input_text = use_signal(|| String::new());
     let input_id = props.id.clone();
     let label_txt = props.label.clone();
     let input_type = props.r#type.clone();
@@ -31,7 +38,10 @@ pub fn Textfield(props: FloatingLabelInputProps) -> Element {
                 id:"{input_id}",
                 r#type:"{input_type}",
                 value:"{props.value}",
-                oninput: move |evt| props.on_input.call(evt),
+                oninput: move |evt| {
+                    input_text.set(evt.value());
+                    props.on_input.call(evt);
+                },
                 // IMPORTANT: The placeholder must be non-empty (e.g., a single space)
                 // for peer-placeholder-shown to work correctly when the input is empty.
                 placeholder:" ",
@@ -50,7 +60,10 @@ pub fn Textfield(props: FloatingLabelInputProps) -> Element {
                     "focus:ring-0",
                     "focus:border-blue-600!",
                     ].join(" "),
+                onblur: move |evt| props.on_blur.call(evt),
+                onfocus: move |evt| props.on_focus.call(evt),
             }
+
             // 3. Floating label.
             label {
                 r#for: "{input_id}",
